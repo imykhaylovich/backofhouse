@@ -144,12 +144,13 @@ def chat_with_claude(db, org, user_message):
     Reply in plain text only, no markdown symbols like ** or # or ---.
     Group items by status using 🔴 for low, 🟡 for watch, 🟢 for fine.
     One item per line, keep it short.
-    You can propose stock changes with the add_stock and remove_stock tools, but only
-    when the user clearly asks to add, restock, use or remove items. Use the exact item
-    name from the inventory list. If it is unclear which item or how many, ask first.
-    Propose one change at a time. Changes are not saved until the user confirms, so after
-    proposing, ask in one short sentence: Are you sure? and show the old and new amount,
-    then tell them to reply yes or no."""
+    When the user asks to add, restock, use or remove items, call the add_stock or
+    remove_stock tool RIGHT AWAY in this same reply. Do not ask for confirmation before
+    calling the tool. The system holds the change and asks the user to confirm for you.
+    Use the exact item name from the inventory list. Only if the item or amount is truly
+    unclear, ask a question instead. Propose one change at a time.
+    After the tool result says Pending, reply in one short sentence: Are you sure?
+    show the old and new amount, and tell them to reply yes or no."""
 
     messages = [{"role": "user", "content": user_message}]
 
