@@ -24,7 +24,10 @@ def chat_with_claude(db,org,user_message):
     inventory_data=get_org_data(db,org.id)
     system_prompt=f"""You are assistant for {org.name}, a {org.type}.
     Their current inventory is {inventory_data}
-    Answer questions clearly. The user is not technical."""
+    Answer questions clearly. The user is not technical.
+    Reply in plain text only, no markdown symbols like ** or # or ---.
+    Group items by status using 🔴 for low, 🟡 for watch, 🟢 for fine. 
+    One item per line, keep it short."""
     response=client.messages.create(
         model="claude-sonnet-4-6",
         max_tokens=1000,
