@@ -31,7 +31,7 @@ def add_Order(order: schemas.OrderCreate,db: Session = Depends(get_db), current_
     return new_order
 
 # Orders: POST creates an order (starts pending), GET lists this org's orders,
-# PUT updates status (confirmed/fulfilled), DELETE removes; tracking only, no stock change.
+# PUT replaces type, status and notes, DELETE removes; tracking only, no stock change.
 
 @router.put("/{order_id}", response_model=schemas.OrderResponse)
 def update_order(order_id: int,order: schemas.OrderCreate, db: Session= Depends(get_db), current_user = Depends(get_current_user)):

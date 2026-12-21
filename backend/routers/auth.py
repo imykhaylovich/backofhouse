@@ -5,9 +5,8 @@ import models
 import schemas
 from auth import hash_password, verify_password, create_token
 
-# POST /auth/register: create the organization and its first user,
-# hash the password with bcrypt, then return a login token
-#   checks first that the email isn't already registered
+#   checks first that the organization email isn't already registered
+#   (user emails are not checked for duplicates yet)
 
 # POST /auth/login: find the user by email and check the password hash
 #   wrong email or wrong password gives the same error on purpose

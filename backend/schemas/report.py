@@ -13,5 +13,5 @@ class ReportResponse(BaseModel):
     class Config:
         from_attributes = True
         
-# Report schemas: response holds the week range, Claude's written summary,
-# status (draft) and created date. No input needed, since /generate builds it.
+# Report schemas: response holds week_start/week_end, Claude's summary (report_text),
+# emailed_at (empty until emailing is built) and created_at. No input needed, since /generate builds it.
