@@ -1,0 +1,22 @@
+import os
+os.environ["DB_URL"] = "sqlite:///./test.db"
+os.environ.setdefault("JWT_SECRET", "test-secret")
+os.environ.setdefault("JWT_ALGORITHM", "HS256")
+os.environ.setdefault("ANTHROPIC_API_KEY", "test-key")
+
+import pytest
+from fastapi.testclient import TestClient
+from main import app
+from database import Base, engine
+
+
+@pytest.fixture(autouse=True)
+def reset_db():
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+@pytest.fixture
+def client():
+    return TestClient(app)
