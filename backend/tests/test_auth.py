@@ -102,4 +102,33 @@ def test_wrong_email(client):
               "email": "ivan1@test.com",
               "password": "secret123"})
         assert response2.status_code == 401
-
+        
+def test_two_emails(client):
+        response = client.post("/auth/register", json={
+        "org_data": {
+            "name": "Marigold Cafe",
+            "type": "cafe",
+            "email": "cafe1@test.com",
+        },
+        "user_data": {
+            "name": "Ivan",
+            "email": "ivan@test.com",
+            "password": "secret123",
+            "org_id": 0,
+        },
+        })
+        response2 = client.post("/auth/register", json={
+                "org_data": {
+                    "name": "Marigold Cafe",
+                    "type": "cafe",
+                    "email": "cafe2@test.com",
+                },
+                "user_data": {
+                    "name": "Ivan",
+                    "email": "ivan@test.com",
+                    "password": "secret125",
+                    "org_id": 0,
+                },
+                })
+        assert response.status_code == 200
+        assert response2.status_code == 400
