@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Enum
 from sqlalchemy.sql import func
 from database import Base
 
+# organizations: one row per business (name, type like café or nonprofit)
 
 class Organization(Base):
     __tablename__ = 'organizations'

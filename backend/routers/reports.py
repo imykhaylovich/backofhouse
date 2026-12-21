@@ -7,6 +7,9 @@ import schemas
 from fastapi import APIRouter, Depends, HTTPException
 from services.claude_service import generate_weekly_report
 
+# Reports: POST /generate collects this org's past week and has Claude write a summary,
+# then saves it; GET lists saved reports. Created on demand, not emailed.
+
 router = APIRouter()
 @router.get("/",response_model=list[schemas.ReportResponse])
 def get_all_reports(db: Session = Depends(get_db), current_user = Depends(get_current_user)):

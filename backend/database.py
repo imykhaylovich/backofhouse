@@ -17,6 +17,8 @@ def get_db():
         yield db
     finally:
         db.close()
-        
-#this file sets up the connection to MySQL and gives every
-# API request its own database session to use.
+
+# Connect to MySQL on Aiven using DB_URL (with SSL via ca.pem)
+# SessionLocal: hands out a new database session
+# Base: every model inherits from this so SQLAlchemy knows it's a table
+# get_db: gives each request its own session and always closes it after

@@ -7,6 +7,8 @@ from auth import get_current_user
 
 
 router = APIRouter()
+# Distributions: POST logs items going out and subtracts stock (blocked if not enough),
+# GET lists this org's distributions, DELETE removes a record (stock isn't restored).
 
 @router.get("/",response_model=list[schemas.DistributionResponse])
 def get_all_orders(db: Session = Depends(get_db), current_user = Depends(get_current_user)):

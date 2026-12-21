@@ -21,3 +21,5 @@ class InventoryResponse(InventoryBase):
     class Config:
         from_attributes = True
 
+# Inventory schemas: create needs name, quantity, unit (category, low_threshold, expiration optional);
+# update makes every field optional; response adds id, org_id and updated_at.

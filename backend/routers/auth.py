@@ -5,6 +5,15 @@ import models
 import schemas
 from auth import hash_password, verify_password, create_token
 
+# POST /auth/register: create the organization and its first user,
+# hash the password with bcrypt, then return a login token
+#   checks first that the email isn't already registered
+
+# POST /auth/login: find the user by email and check the password hash
+#   wrong email or wrong password gives the same error on purpose
+#   success returns a JWT holding user_id and org_id (expires in 24h)
+
+
 router = APIRouter()
 @router.post("/register", response_model=schemas.Token)
 def register(org_data: schemas.OrganizationCreate, user_data: schemas.UserCreate, db: Session = Depends(get_db)):

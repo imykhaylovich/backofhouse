@@ -23,3 +23,5 @@ class UserResponse(BaseModel):
 class UserLogin(BaseModel):
     email: str
     password: str
+# User schemas: register/login take email and password (plus org info at signup);
+# response sends id, email, role and org_id, never the password hash.

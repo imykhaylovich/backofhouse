@@ -18,3 +18,6 @@ class DistributionResponse(DistributionBase):
 
     class Config:
         from_attributes = True
+
+# Distribution schemas: create needs inventory_id, quantity, recipient_count (notes optional);
+# response adds id, org_id and distributed_at for the history list.

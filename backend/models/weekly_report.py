@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer,ForeignKey,String, DateTime, Enum,Text,Da
 from sqlalchemy.sql import func
 from database import Base
 
-
+# weekly_reports: the summaries Claude writes for each org
 class WeeklyReport(Base):
     __tablename__ = 'weekly_reports'
     #PK

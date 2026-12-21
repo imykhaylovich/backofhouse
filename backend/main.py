@@ -4,6 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 import models
 from routers import auth, inventory, orders, donations, distributions, claude, reports
 
+# Create the FastAPI app (Render runs this)
+# CORS: allow the Netlify frontend to call this API
+# On startup, create any missing tables in MySQL
+# Connect all 7 routers, each under its own path
+
 app = FastAPI()
 Base.metadata.create_all(bind=engine)
 

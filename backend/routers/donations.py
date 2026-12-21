@@ -8,6 +8,9 @@ from auth import get_current_user
 
 router = APIRouter()
 
+# Donations: POST logs a donation and adds it to the item's stock,
+# GET lists this org's donations, DELETE removes a record (stock isn't reversed).
+
 @router.get("/",response_model=list[schemas.DonationResponse])
 def get_all_orders(db: Session = Depends(get_db), current_user = Depends(get_current_user)):
     donations = db.query(models.Donation).filter(

@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer,ForeignKey,String, DateTime, Enum,Text
 from sqlalchemy.sql import func
 from database import Base
 
+# chat_messages: saves each question and Claude's answer
 
 class ChatMessage(Base):
     __tablename__ = 'chat_messages'

@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer,ForeignKey,String, DateTime, Enum,Text
 from sqlalchemy.sql import func
 from database import Base
 
+# orders: tracking only (direction, status, notes); doesn't change stock
 
 class Order(Base):
     __tablename__ = 'orders'

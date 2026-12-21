@@ -19,3 +19,5 @@ class DonationResponse(DonationBase):
         class Config:
             from_attributes=True
     
+# Donation schemas: create needs inventory_id and quantity (donor_name, notes optional);
+# response adds id, org_id and donated_at for the history list.

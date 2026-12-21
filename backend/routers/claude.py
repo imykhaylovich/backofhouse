@@ -7,6 +7,11 @@ import schemas
 from services.claude_service import chat_with_claude
 router = APIRouter()
 @router.post("/chat",response_model=schemas.ChatMessageResponse)
+
+
+# Ask Claude chat: takes the manager's message and the logged-in user,
+# passes them to claude_service, and returns Claude's reply to the frontend.
+
 def chat(
     question: schemas.ChatMessageCreate,
     db: Session = Depends(get_db),
@@ -24,6 +29,7 @@ def chat(
     db.add(user_entry)
     db.commit()
     answer=chat_with_claude(db,organization,question.content)
+
     ai_entry=models.ChatMessage(
         org_id=organization.id,
         role='assistant',

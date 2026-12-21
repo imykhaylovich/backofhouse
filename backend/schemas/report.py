@@ -12,3 +12,6 @@ class ReportResponse(BaseModel):
     created_at: datetime
     class Config:
         from_attributes = True
+        
+# Report schemas: response holds the week range, Claude's written summary,
+# status (draft) and created date. No input needed, since /generate builds it.

@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Enum, ForeignKey,Date
 from sqlalchemy.sql import func
 from database import Base
 
+# inventory: each item; quantity, unit, low threshold, expiration, scoped by org_id
 class Inventory(Base):
     __tablename__ = 'inventory'
 

@@ -18,3 +18,5 @@ class OrganizationResponse(OrganizationBase):
 
     class Config:
         from_attributes = True
+# Order schemas: create takes direction (incoming/outgoing) and notes, status starts pending;
+# update changes status (confirmed/fulfilled); response adds id, org_id, status and date. No item or quantity, so no stock change.

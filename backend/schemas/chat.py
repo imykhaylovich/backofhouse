@@ -14,3 +14,6 @@ class ChatMessageResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+# Chat schemas: request holds the user's message (text),
+# response holds Claude's reply (text).

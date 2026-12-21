@@ -7,6 +7,9 @@ from auth import get_current_user
 
 router = APIRouter()
 
+# Inventory: GET lists items and /low-stock finds ones at or below their threshold,
+# POST adds, PUT edits, DELETE removes; every query is scoped to the user's org_id.
+
 @router.get("/",response_model=list[schemas.InventoryResponse])
 def get_all_inventory(db: Session = Depends(get_db), current_user = Depends(get_current_user)):
     inventory = db.query(models.Inventory).filter(

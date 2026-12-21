@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer,ForeignKey,String, DateTime, Enum
 from sqlalchemy.sql import func
 from database import Base
 
-
+# users: login info; email, hashed password, role, and org_id for their business
 class User(Base):
     __tablename__ = 'users'
     #PK

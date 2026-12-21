@@ -4,6 +4,16 @@ import os
 from dotenv import load_dotenv
 from datetime import date, datetime, timedelta
 
+# HOW THIS FILE WORKS
+# 1. get_org_data: pulls this org's live inventory and puts it in the prompt.
+# 2. TOOLS: add_stock, remove_stock, create_item, set_expiration (what Claude can ask for).
+# 3. run_tool: MY code finds the item in this org only, checks the amount,
+#    blocks negative stock, and saves the change as PENDING (not applied yet).
+# 4. chat_with_claude: sends message + inventory to Claude. If Claude asks for a tool,
+#    run it and ask the user "Are you sure?" Only a "yes" applies the change; "no" cancels.
+# 5. generate_weekly_report: collects the past week (stock, donations, distributions),
+#    Claude writes a plain-text summary, saved to weekly_reports.
+# Every Q&A is saved to chat_messages. Claude never writes to the database directly.
 load_dotenv()
 client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
@@ -24,6 +34,7 @@ def get_org_data(db,org_id):
 
 # Tools Claude may ask to use. Claude only PROPOSES a change;
 # run_tool() below validates and applies it, scoped to this org.
+
 TOOLS = [
     {
         "name": "add_stock",

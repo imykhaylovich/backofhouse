@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer,ForeignKey,String, DateTime, Enum,Text
 from sqlalchemy.sql import func
 from database import Base
 
+# distributions: linked to an inventory item; subtracts, blocked below zero
 
 class Distribution(Base):
     __tablename__ = 'distributions'
