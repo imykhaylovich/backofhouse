@@ -1,0 +1,18 @@
+def test_inventory_starts_empty(client, auth_headers):
+    response = client.get("/inventory/", headers=auth_headers)
+    assert response.status_code == 200
+    assert response.json() == []
+
+def test_create_item(client,auth_headers):
+    response=client.post("/inventory/",headers=auth_headers,json={
+        "name":"1% milk",
+        'category':'dairy',
+        'quantity':3,
+        'unit':"cases",
+        'low_threshold':2
+    })
+    assert response.status_code == 200
+    response = client.get("/inventory/", headers=auth_headers)
+    assert response.status_code == 200
+    assert response.json()[0]['name'] == "1% milk"
+    assert len(response.json())==1

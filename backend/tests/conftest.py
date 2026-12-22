@@ -20,3 +20,21 @@ def reset_db():
 @pytest.fixture
 def client():
     return TestClient(app)
+
+@pytest.fixture
+def auth_headers(client):
+    response = client.post("/auth/register", json={
+            "org_data": {
+                "name": "Marigold Cafe",
+                "type": "cafe",
+                "email": "cafe@test.com",
+            },
+            "user_data": {
+                "name": "Ivan",
+                "email": "ivan@test.com",
+                "password": "secret123",
+                "org_id": 0,
+            },
+        })
+    token = response.json()["access_token"]
+    return {"Authorization": "Bearer " + token}
